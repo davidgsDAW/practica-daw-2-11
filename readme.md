@@ -47,20 +47,6 @@ En esta práctica se automatiza el despliegue de WordPress sobre una pila LAMP c
 
 ---
 
-## Capturas de verificación
-
-| Paso | Qué demuestra la captura |
-| :--- | :--- |
-| **Preparación** | Instancia EC2, grupo de seguridad (22/80/443) y Elastic IP asociada. |
-| **A3** | Salida de `openssl s_client` con el SAN de la IP, certificado en el navegador y `curl -I http://TU_IP` con redirección `301`. |
-| **A4 / A5** | `ls -l` de `/var/www/html` y `wp-config.php`, y salida de una segunda ejecución del script sin errores. |
-| **A6** | `curl -I` sobre `wp-config.php` devolviendo `403` y captura del `403` en `wp-login.php` desde otra IP. |
-| **A7** | Entrada de WordPress con enlace permanente, imagen destacada y enlace interno. |
-| **B1 / B2** | Salida de `backup_wordpress.sh` y de `restore_wordpress.sh` en la instancia destino. |
-| **B3** | Captura de `https://IP_COMPAÑERO` con el contenido replicado y salida de `grep -c` devolviendo `0`. |
-
----
-
 ## Preguntas B4
 
 1. **¿Qué diferencia hay entre replicar la receta (los scripts) y replicar los datos? ¿Qué se perdería si solo copiaras `/var/www/html`?**  
