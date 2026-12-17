@@ -1,10 +1,10 @@
 # Práctica 2.4 - Despliegue de WordPress en AWS EC2
 
-En esta práctica se automatiza el despliegue de WordPress sobre una pila LAMP con HTTPS autofirmado en una instancia EC2 de AWS (Parte A) y, posteriormente, se empaqueta y replica el sitio completo en la instancia de un compañero conservando su IP, su certificado y su base de datos (Parte B).
+En esta práctica se automatiza el despliegue de WordPress con HTTPS autofirmado en una instancia EC2 de AWS (Parte A) y, posteriormente, se empaqueta y replica el sitio completo en la instancia de un compañero conservando su IP, su certificado y su base de datos (Parte B).
 
 ## Estructura del repositorio
 
-* `README.md`: documentación del proceso, capturas de verificación y respuestas a las preguntas de B4.
+* `README.md`: documentación del proceso y respuestas a las preguntas de B4.
 * `.gitignore`: excluye del repositorio los archivos sensibles o temporales (`scripts/.env`, `*.tar.gz` y `*.sql`) para no subir credenciales ni copias de seguridad a GitHub.
 * `conf/`:
   * `000-default.conf`: configuración del Virtual Host HTTP (puerto 80) con `AllowOverride All` para que funcionen los `.htaccess` y la redirección comentada hacia HTTPS.
@@ -38,12 +38,6 @@ En esta práctica se automatiza el despliegue de WordPress sobre una pila LAMP c
 * **Despliegue de WordPress (A4 / A5):** se ha ejecutado `deploy_wordpress_root_directory.sh` (o `deploy_wordpress_own_directory.sh`, utilizando el mismo modo en origen y destino). Al sustituir las *security keys* en `wp-config.php` con `sed`, se usa `tr '\n' ' '` para **convertir los saltos de línea en espacios** y meter todas las claves en una sola línea, ya que `sed` falla si el texto de reemplazo contiene saltos de línea sin escapar.
 * **Seguridad mínima con `.htaccess` (A6):** se han aplicado las reglas para denegar el acceso directo a `wp-config.php` (evitando exponerlo si PHP falla) y limitar `wp-login.php` y `wp-admin/` únicamente a `IP_ADMIN` (devolviendo `403 Forbidden` desde otras IPs).
 * **Contenido inicial (A7):** se ha completado el asistente web en `https://TU_IP`, se han activado los enlaces permanentes (*Nombre de la entrada*), se ha activado un plugin y se ha creado una entrada con imagen destacada y un enlace interno.
-
-### Parte B. Réplica en la instancia del compañero
-* **Copia de seguridad (B1):** con `sudo ./backup_wordpress.sh` se ha generado el paquete `.tar.gz` junto con su suma de verificación `sha256`.
-* **Transferencia segura (B3):** se han configurado claves SSH (`ed25519`) añadiendo la clave pública en el `authorized_keys` del destino, y se ha enviado el paquete mediante `scp`.
-* **Restauración (B2 / B3):** en la instancia destino (ya desplegada con la Parte A y en el mismo modo), se ha ejecutado `sudo ./restore_wordpress.sh paquete.tar.gz`.
-* **Comprobación y limpieza:** se ha verificado que el contenido se ve en `https://IP_COMPAÑERO`, que `curl -sk https://IP_COMPAÑERO/ | grep -c TU_IP` devuelve `0`, que se mantienen el HTTPS y los `403`, se ha cambiado la contraseña del administrador con `wp user update` y se han borrado los paquetes `.tar.gz` en ambas máquinas.
 
 ---
 
